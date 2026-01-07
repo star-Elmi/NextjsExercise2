@@ -1,15 +1,22 @@
-import React from 'react'
+import React from "react";
 
-const page = async () => {
-    const data = await fetch('https://jsonplaceholder.typicode.com/users/1')
-    const result = await data.json()
+const Products = async () => {
+  const data = await fetch("https://dummyjson.com/products");
+  const result = await data.json();
+
   return (
-    
+    <div>
+      <h1>Products Page</h1>
 
+      <ul>
+        {result.products.slice(0, 5).map((product: any) => (
+          <li key={product.id}>
+            {product.title} - ${product.price}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
 
-    
-    <div>page</div>
-  )
-}
-
-export default page
+export default Products;
